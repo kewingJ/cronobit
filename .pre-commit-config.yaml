@@ -1,0 +1,28 @@
+# Install once with: pipx install pre-commit && pre-commit install
+# Hooks use the project's own tool versions (uv.lock / pnpm-lock.yaml).
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: sh -c 'cd backend && env -u VIRTUAL_ENV uv run ruff check --fix .'
+        language: system
+        files: ^backend/.*\.py$
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format
+        entry: sh -c 'cd backend && env -u VIRTUAL_ENV uv run ruff format .'
+        language: system
+        files: ^backend/.*\.py$
+        pass_filenames: false
+      - id: prettier
+        name: prettier
+        entry: corepack pnpm exec prettier --write --ignore-unknown
+        language: system
+        files: ^(extension|web|packages)/
+        exclude: ^packages/shared/(openapi\.json|src/api-types\.ts)$
+      - id: eslint
+        name: eslint
+        entry: corepack pnpm exec eslint --fix
+        language: system
+        files: ^(extension|web|packages)/.*\.(ts|tsx)$

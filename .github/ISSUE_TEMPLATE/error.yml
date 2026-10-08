@@ -1,0 +1,61 @@
+name: Reportar un error
+description: Algo no funciona como debería.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Si es una falla de seguridad, **no la publiques aquí**: sigue SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasó
+      description: Qué esperabas y qué ocurrió en cambio.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Abre el popup
+        2. Inicia el timer en un issue de Jira
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Dónde
+      multiple: true
+      options:
+        - Extensión (popup / panel lateral)
+        - Botón dentro de Jira
+        - Web
+        - Servidor / instalación
+        - Envío a Jira
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Cronobit
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Modo de despliegue
+      options: [local, lan, tailscale, vps]
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador y sistema
+      placeholder: "Chrome 141 en macOS 15"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o capturas
+      description: "Por ejemplo, la salida de `docker compose logs --tail=100 api worker`. Revisa que no haya tokens ni datos privados."
+      render: text

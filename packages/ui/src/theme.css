@@ -1,0 +1,66 @@
+/*
+ * Tailwind "preset" for Cronobit. Usage in an app stylesheet:
+ *   @import "tailwindcss";
+ *   @import "@cronobit/ui/theme.css";
+ *   @source "../../packages/ui/src";
+ *
+ * `reference` makes Tailwind generate utilities (bg-accent, text-text-muted, rounded-md…) that
+ * read the variables from tokens.css without redefining them, so dark mode only swaps tokens.
+ */
+@import "./tokens.css";
+@import "./fonts.css";
+
+@theme reference {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-contrast: var(--color-accent-contrast);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-focus: var(--color-focus);
+  --color-chart-1: var(--color-chart-1);
+  --color-progress: var(--color-progress);
+  --color-progress-text: var(--color-progress-text);
+  --color-progress-soft: var(--color-progress-soft);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-danger-strong: var(--color-danger-strong);
+  --color-danger-contrast: var(--color-danger-contrast);
+  --color-danger-soft: var(--color-danger-soft);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Browser surfaces carry the palette too. */
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  input,
+  textarea {
+    caret-color: var(--color-accent);
+  }
+}

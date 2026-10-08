@@ -1,0 +1,17 @@
+**/node_modules
+**/.output
+**/.wxt
+**/dist
+dist-extension
+backend/.venv
+**/__pycache__
+.env
+.env.*
+!.env.example
+backups
+# Not needed to build any image
+.git
+.github
+e2e
+docs
+*.md

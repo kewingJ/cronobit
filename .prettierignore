@@ -1,0 +1,8 @@
+node_modules
+dist
+.output
+.wxt
+dist-extension
+pnpm-lock.yaml
+packages/shared/src/api-types.ts
+packages/shared/openapi.json

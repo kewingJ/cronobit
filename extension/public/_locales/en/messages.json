@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Cronobit",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Track your time per task and send it to Jira. Works with your own Cronobit server.",
+    "description": "Chrome Web Store description"
+  }
+}

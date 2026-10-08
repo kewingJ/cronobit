@@ -1,0 +1,65 @@
+[project]
+name = "cronobit-backend"
+version = "0.1.0"
+description = "API y worker de Cronobit"
+license = "MIT"
+authors = [{ name = "kewingJ" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.142.2",
+    "uvicorn[standard]>=0.54.0",
+    "pydantic>=2.13.5",
+    "pydantic-settings>=2.15.0",
+    "structlog>=26.1.0",
+    "sqlalchemy[asyncio]>=2.1.3",
+    "asyncpg>=0.32.0",
+    "alembic>=1.20.0",
+    "uuid-utils>=1.0.0",
+    "pyjwt>=2.15.1",
+    "argon2-cffi>=25.1.0",
+    "cryptography>=50.0.2",
+    "httpx>=0.28.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=2.4.0",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "respx>=0.23.1",
+    "ruff>=0.16.10",
+    "testcontainers[postgres]>=4.15.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "SIM", "PTH"]
+# N818: domain errors keep the short names used across the codebase (NotFound, Conflict...).
+ignore = ["S101", "N818"]
+
+[tool.ruff.lint.isort]
+# The local alembic/ folder holds migrations; the package itself is third-party.
+known-third-party = ["alembic"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+"scripts/**" = ["T201"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app", "scripts"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]

@@ -1,0 +1,90 @@
+# Cronobit with the published images (no local build). Same services as docker-compose.yml.
+# Enable it from .env:  COMPOSE_FILE=docker-compose.prod.yml
+#   (vps mode: COMPOSE_FILE=docker-compose.prod.yml:docker-compose.vps.yml; on Windows use ";")
+# Update: change CRONOBIT_VERSION in .env, then `docker compose pull && docker compose up -d`.
+
+name: cronobit
+
+x-backend-env: &backend-env
+  APP_MODE: ${APP_MODE:-local}
+  PUBLIC_URL: ${PUBLIC_URL:-http://localhost}
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-cronobit}:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}@db:5432/${POSTGRES_DB:-cronobit}
+  JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+  CORS_ORIGINS: ${CORS_ORIGINS:-}
+  EXTENSION_ID: ${EXTENSION_ID:-}
+  TZ_DEFAULT: ${TZ_DEFAULT:-America/Managua}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  BOOTSTRAP_API: ${BOOTSTRAP_API:-false}
+
+x-images:
+  api: &api-image ${CRONOBIT_IMAGE_PREFIX:-ghcr.io/kewingj}/cronobit-api:${CRONOBIT_VERSION:-latest}
+  web: &web-image ${CRONOBIT_IMAGE_PREFIX:-ghcr.io/kewingj}/cronobit-web:${CRONOBIT_VERSION:-latest}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cronobit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:-cronobit}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    image: *api-image
+    restart: unless-stopped
+    command: ["api"]
+    environment: *backend-env
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  worker:
+    image: *api-image
+    restart: unless-stopped
+    command: ["worker"]
+    environment: *backend-env
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    image: *web-image
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      CADDY_SITE_ADDRESS: ${CADDY_SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-80}:80"
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - web
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

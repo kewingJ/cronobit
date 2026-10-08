@@ -1,0 +1,12 @@
+packages:
+  - extension
+  - web
+  - e2e
+  - packages/*
+
+# Supply-chain hardening: ignore versions published less than a day ago (most malicious
+# releases are pulled within hours), refuse packages whose publishing became less trusted,
+# and only allow dependencies from the registry.
+minimumReleaseAge: 1440
+trustPolicy: no-downgrade
+blockExoticSubdeps: true

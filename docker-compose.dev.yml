@@ -1,0 +1,24 @@
+# Development: `make dev` (= docker compose -f docker-compose.yml -f docker-compose.dev.yml …).
+# Exposes Postgres on localhost:54320 and the API on localhost:8000 with auto-reload.
+# The web app runs with `pnpm --filter @cronobit/web dev` (Vite proxies /api to :8000).
+
+services:
+  db:
+    ports:
+      - "127.0.0.1:${DEV_DB_PORT:-54320}:5432"
+
+  api:
+    command: ["api-dev"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LOG_JSON: "false"
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./backend/alembic:/app/alembic
+
+  worker:
+    environment:
+      LOG_JSON: "false"
+    volumes:
+      - ./backend/app:/app/app:ro

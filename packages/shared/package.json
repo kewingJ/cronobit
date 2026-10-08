@@ -1,0 +1,23 @@
+{
+  "name": "@cronobit/shared",
+  "version": "0.1.0",
+  "author": "kewingJ (https://github.com/kewingJ)",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./api-types": "./src/api-types.ts"
+  },
+  "scripts": {
+    "gen:api": "openapi-typescript ./openapi.json -o ./src/api-types.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "vitest": "^5.0.3"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  }
+}

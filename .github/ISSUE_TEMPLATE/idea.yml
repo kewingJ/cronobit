@@ -1,0 +1,21 @@
+name: Proponer una mejora
+description: Una función nueva o un cambio en una existente.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué problema resuelve
+      description: Cuéntanos la situación de trabajo real. Por ejemplo, «Cuando cambio de issue en Jira…».
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Qué propones
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas que consideraste

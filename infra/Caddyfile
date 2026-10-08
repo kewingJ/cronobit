@@ -1,0 +1,27 @@
+# Edge proxy. CADDY_SITE_ADDRESS is ":80" for local/LAN/Tailscale (plain HTTP) or the domain
+# in VPS mode, where Caddy obtains and renews HTTPS certificates automatically.
+{$CADDY_SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Only honored over HTTPS (vps mode); browsers ignore it on plain http.
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	request_body /api/* {
+		max_size 5MB
+	}
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy web:80
+	}
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@cronobit/extension",
+  "version": "0.1.0",
+  "author": "kewingJ (https://github.com/kewingJ)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "build:e2e": "wxt build --mode e2e",
+    "zip": "wxt zip",
+    "postinstall": "wxt prepare",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cronobit/shared": "workspace:*",
+    "@cronobit/ui": "workspace:*",
+    "i18next": "^26.4.2",
+    "lucide-react": "^1.52.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-i18next": "^17.0.16"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "jsdom": "^30.1.2",
+    "tailwindcss": "^4.3.3",
+    "vitest": "^5.0.3",
+    "wxt": "^0.21.4"
+  }
+}
