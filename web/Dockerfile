@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build context: repository root (the web app depends on workspace packages).
 
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 RUN corepack enable
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
