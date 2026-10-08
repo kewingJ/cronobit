@@ -22,15 +22,16 @@ def operation_id(route: APIRoute) -> str:
 def create_app(settings: Settings | None = None, database: Database | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings.log_level, settings.log_json)
-    if settings.jwt_secret == INSECURE_JWT_SECRET:
-        # Only possible in local mode (config refuses it elsewhere): sessions could be forged.
-        get_logger("cronobit").warning(
-            "insecure_jwt_secret", hint="Set a random JWT_SECRET (scripts/setup.sh does it)"
-        )
     db = database or Database(settings.database_url)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        # At startup, not in create_app: exporting the OpenAPI must print only the JSON.
+        if settings.jwt_secret == INSECURE_JWT_SECRET:
+            # Only possible in local mode (config refuses it elsewhere): sessions could be forged.
+            get_logger("cronobit").warning(
+                "insecure_jwt_secret", hint="Set a random JWT_SECRET (scripts/setup.sh does it)"
+            )
         yield
         await db.dispose()
 

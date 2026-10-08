@@ -1,11 +1,14 @@
 # Weekly update PRs. Actions are pinned to commit SHAs: Dependabot moves the SHA and the
-# version comment together.
+# version comment together. The cooldown only proposes releases a few days old, which also
+# satisfies pnpm's minimumReleaseAge.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]
@@ -14,6 +17,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
@@ -23,12 +28,22 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
         update-types: [minor, patch]
 
+  # Base images follow the runtimes we support (.nvmrc: Node 22, Python 3.12): a new major
+  # is a deliberate upgrade, not a weekly PR.
   - package-ecosystem: docker
     directories: [/backend, /web, /extension]
     schedule:
       interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Python 3.12 → 3.13 is a minor bump in the tag but a runtime change for us.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-minor"]

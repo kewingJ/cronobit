@@ -16,6 +16,8 @@ export interface paths {
         /**
          * Bootstrap
          * @description Creates the first administrator and organization. Fails once any user exists.
+         *
+         *     Disabled unless BOOTSTRAP_API=true (tests, CI); installations use scripts.create_admin.
          */
         post: operations["auth_bootstrap"];
         delete?: never;

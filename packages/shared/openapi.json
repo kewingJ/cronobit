@@ -2336,7 +2336,7 @@
   "paths": {
     "/api/v1/auth/bootstrap": {
       "post": {
-        "description": "Creates the first administrator and organization. Fails once any user exists.",
+        "description": "Creates the first administrator and organization. Fails once any user exists.\n\nDisabled unless BOOTSTRAP_API=true (tests, CI); installations use scripts.create_admin.",
         "operationId": "auth_bootstrap",
         "requestBody": {
           "content": {
