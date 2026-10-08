@@ -49,7 +49,7 @@ Primera versión para uso interno de equipos pequeños.
 - **CI y releases:**
   - acciones fijadas por commit, credenciales de git sin persistir y releases sin cachés;
   - Dependabot activo;
-  - pnpm ignora versiones publicadas hace menos de un día.
+  - Dependabot solo propone versiones con al menos 3 días publicadas, y pnpm rechaza paquetes cuya publicación perdió confianza.
 
 [Sin publicar]: https://github.com/kewingJ/cronobit/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/kewingJ/cronobit/releases/tag/v0.1.0

@@ -4,9 +4,8 @@ packages:
   - e2e
   - packages/*
 
-# Supply-chain hardening: ignore versions published less than a day ago (most malicious
-# releases are pulled within hours), refuse packages whose publishing became less trusted,
-# and only allow dependencies from the registry.
-minimumReleaseAge: 1440
+# Supply-chain hardening: refuse packages whose publishing became less trusted and only allow
+# dependencies from the registry. Fresh releases are held back by Dependabot's cooldown
+# (.github/dependabot.yml) instead of minimumReleaseAge, which breaks Dependabot's updater.
 trustPolicy: no-downgrade
 blockExoticSubdeps: true

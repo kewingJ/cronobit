@@ -1,6 +1,6 @@
 # Weekly update PRs. Actions are pinned to commit SHAs: Dependabot moves the SHA and the
-# version comment together. The cooldown only proposes releases a few days old, which also
-# satisfies pnpm's minimumReleaseAge.
+# version comment together. The cooldown only proposes releases at least 3 days old: most
+# malicious versions are pulled before that.
 version: 2
 updates:
   - package-ecosystem: github-actions

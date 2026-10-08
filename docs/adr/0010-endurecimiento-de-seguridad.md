@@ -26,7 +26,9 @@ No se encontraron secretos ni dependencias vulnerables. Sí se encontraron punto
    - `persist-credentials: false` en todos los checkouts.
    - Los workflows tienen permisos mínimos.
    - El release no usa cachés, que podrían estar envenenadas, y pasa los valores del tag por variables de entorno.
-   - pnpm ignora versiones con menos de un día publicadas (`minimumReleaseAge`), no acepta bajadas de confianza al publicar (`trustPolicy`) y bloquea dependencias de fuentes que no sean el registro.
+   - Dependabot solo propone versiones con al menos 3 días publicadas (`cooldown`); la mayoría de las versiones maliciosas se retiran antes.
+   - pnpm no acepta bajadas de confianza al publicar (`trustPolicy`) y bloquea dependencias de fuentes que no sean el registro.
+   - Se probó `minimumReleaseAge` de pnpm. Se descartó porque rompe el actualizador de Dependabot, que vuelve a resolver el lockfile.
    - Para Python se probó un período de espera similar (`exclude-newer`). Se descartó porque impide resolver las versiones mínimas fijadas. Python queda cubierto por `pip-audit` en el CI y por Dependabot.
 
 ## Riesgos aceptados (revisar en la v1)
