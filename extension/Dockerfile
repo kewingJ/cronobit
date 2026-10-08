@@ -2,7 +2,7 @@
 # Build context: repository root. Builds the extension so nobody needs Node installed;
 # `docker compose --profile tools run --rm extension-build` copies it to ./dist-extension.
 
-FROM node:22-alpine
+FROM node:26-alpine
 RUN corepack enable
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
