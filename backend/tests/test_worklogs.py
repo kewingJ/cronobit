@@ -18,7 +18,8 @@ from app.worker.jobs import jira as jira_jobs
 from tests.factories import TEST_SECRET, headers_for, make_member, make_org
 
 SITE = "https://acme.atlassian.net"
-T0 = datetime(2026, 10, 6, 15, 0, tzinfo=UTC)
+# Relative to today: /jira/pending only looks at the last 30 days, so a fixed date expires.
+T0 = (datetime.now(UTC) - timedelta(days=1)).replace(hour=15, minute=0, second=0, microsecond=0)
 
 
 def issue(key: str, number: int, category: str = "new", status: str = "To Do") -> dict:
@@ -144,7 +145,7 @@ async def test_push_sends_worklog_with_note_as_comment(
     assert result == {"queued": 1, "skipped": 0}
     assert route.calls.last.request.url.params["adjustEstimate"] == "leave"
     assert body["timeSpentSeconds"] == 1800
-    assert body["started"] == "2026-10-06T15:00:00.000+0000"
+    assert body["started"] == T0.strftime("%Y-%m-%dT%H:%M:%S.000+0000")
     assert body["comment"]["content"][0]["content"][0]["text"] == "pasarela de pago"
     assert stored is not None
     assert (stored.jira_sync_status, stored.jira_worklog_id) == ("synced", "900")

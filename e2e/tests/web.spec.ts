@@ -93,7 +93,10 @@ test("la sesión sobrevive a recargar la página y vuelve a donde ibas", async (
 });
 
 test("invitar a alguien y que entre con el enlace", async ({ page, browser }) => {
-  const email = `persona-${Date.now().toString(36)}@example.com`;
+  const suffix = Date.now().toString(36);
+  const email = `persona-${suffix}@example.com`;
+  // Unique name: the stack keeps data between retries, and the name also shows in the sidebar.
+  const name = `Beto ${suffix}`;
   await signIn(page);
   await page.getByRole("link", { name: "Equipo" }).click();
   await page.getByLabel("Email").fill(email);
@@ -106,14 +109,14 @@ test("invitar a alguien y que entre con el enlace", async ({ page, browser }) =>
   const guest = await browser.newContext({ locale: "es-ES" });
   const invited = await guest.newPage();
   await invited.goto(new URL(new URL(link).pathname, page.url()).toString());
-  await invited.getByLabel("Tu nombre").fill("Beto E2E");
+  await invited.getByLabel("Tu nombre").fill(name);
   await invited.getByLabel(/Contraseña/).fill("beto-pass-123");
   await invited.getByRole("button", { name: /Crear cuenta/ }).click();
   await expect(invited.getByRole("heading", { level: 1, name: "Semana" })).toBeVisible();
 
   // A member sees the team but cannot change it.
   await invited.getByRole("link", { name: "Equipo" }).click();
-  await expect(invited.getByText("Beto E2E")).toBeVisible();
+  await expect(invited.getByRole("row").filter({ hasText: name })).toBeVisible();
   await expect(invited.getByRole("button", { name: "Invitar" })).toHaveCount(0);
   await guest.close();
 });
